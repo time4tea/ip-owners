@@ -23,7 +23,7 @@ Each weekly release has:
 | `SHA256SUMS` | Checksums |
 
 The newest is always at
-`https://github.com/<owner>/<repo>/releases/latest/download/ip-owners.mmdb`.
+`https://github.com/time4tea/ip-owners/releases/latest/download/ip-owners.mmdb`.
 
 ## Record format
 
@@ -78,12 +78,17 @@ With [ngx_http_geoip2_module](https://github.com/leev/ngx_http_geoip2_module):
 
 ```nginx
 geoip2 /etc/nginx/ip-owners.mmdb {
-    $ipo_category default="" source=$remote_addr category;
-    $ipo_owner    default="" source=$remote_addr owner;
-    $ipo_service  default="" source=$remote_addr service;
-    $ipo_source   default="" source=$remote_addr source id;
+    auto_reload 60m;                     # pick up a new file without a reload
+    $ipo_build    metadata build_epoch;  # when the database was built
+    $ipo_category default=none source=$remote_addr category;
+    $ipo_owner    default=none source=$remote_addr owner;
+    $ipo_service  source=$remote_addr service;
+    $ipo_source   source=$remote_addr source id;
 }
 ```
+
+Check [README-nginx.md](README-nginx.md) for more info...
+
 
 ### Using it from Python
 

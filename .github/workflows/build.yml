@@ -1,0 +1,66 @@
+name: Build and release
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"   # Mondays 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -e .
+
+      # Last good copy of every source, used when one is briefly unavailable.
+      - name: Restore source cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache
+          key: sources-${{ github.run_id }}
+          restore-keys: sources-
+
+      - name: Get previous release manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download --pattern sources.json --dir prev || echo "no previous release"
+
+      - name: Build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}   # avoids GitHub meta API rate limits
+          IPOWNERS_USER_AGENT: ip-owners-builder (+https://github.com/${{ github.repository }})
+        run: python -m ipowners build --out dist --cache .cache --previous prev/sources.json
+
+      - name: Save source cache
+        if: success()
+        uses: actions/cache/save@v4
+        with:
+          path: .cache
+          key: sources-${{ github.run_id }}
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$(date -u +%Y-%m-%d)"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            tag="$tag.${{ github.run_number }}"
+          fi
+          gh release create "$tag" dist/* \
+            --title "IP owners $tag" \
+            --notes-file dist/CHANGES.md \
+            --latest

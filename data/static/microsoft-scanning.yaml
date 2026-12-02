@@ -1,0 +1,23 @@
+id: microsoft-scanning
+name: Microsoft internet-wide scanning (Defender EASM / Threat Intelligence)
+owner: microsoft
+category: scanner
+service: defender-scanning
+url: https://internetscans.microsoft.com/
+license: Published by Microsoft for filtering and opt-out; no licence stated
+last_verified: 2026-12-02
+networks:
+  - 130.213.32.126/32
+  - 130.213.32.208/30
+  - 134.33.56.0/25
+  - 134.33.38.0/23
+  - 135.222.4.0/26
+  - 135.222.2.0/23
+  - 135.222.1.128/25
+  - 135.233.230.192/26
+  - 135.233.231.0/25
+  - 135.233.232.0/23
+  - 135.18.184.176/30
+  - 135.119.10.0/23
+  - 135.119.6.128/25
+  - 135.119.6.64/26

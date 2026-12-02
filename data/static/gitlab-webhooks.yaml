@@ -1,0 +1,12 @@
+id: gitlab-webhooks
+name: GitLab.com webhooks and repository mirroring
+owner: gitlab
+category: webhook
+service: webhooks
+url: https://docs.gitlab.com/user/gitlab_com
+license: Published by GitLab for allowlisting; no licence stated
+last_verified: 2026-12-02
+notes: GitLab.com hosted CI runners have no published addresses (Google Cloud us-east1/us-east5/us-central1, AWS us-east-1).
+networks:
+  - 34.74.90.64/28
+  - 34.74.226.0/24

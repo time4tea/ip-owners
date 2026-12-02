@@ -1,0 +1,15 @@
+id: statuscake-static
+name: StatusCake SSL checks and alerting
+owner: statuscake
+category: monitoring
+url: https://www.statuscake.com/kb/?p=37
+license: Published by StatusCake for allowlisting; no licence stated
+last_verified: 2026-12-02
+networks:
+  - {network: 64.227.47.203/32, service: ssl-monitoring}
+  - {network: 46.101.46.173/32, service: ssl-monitoring}
+  - {network: 178.128.162.247/32, service: ssl-monitoring}
+  - {network: 167.99.201.22/32, service: ssl-monitoring}
+  - {network: 178.62.44.54/32, service: ssl-monitoring}
+  - {network: 209.97.132.240/32, category: webhook, service: alerts}
+  - {network: 188.166.158.224/32, service: app}

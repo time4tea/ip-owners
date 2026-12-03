@@ -32,7 +32,7 @@ load_module modules/ngx_http_geoip2_module.so;
  
 ```sh
 cd /etc/nginx
-base=https://github.com/<owner>/<repo>/releases/latest/download
+base=https://github.com/time4tea/ip-owners/releases/latest/download
 curl -fsSLO "$base/ip-owners.mmdb" -O "$base/SHA256SUMS"
 sha256sum --check --ignore-missing SHA256SUMS
 ```
@@ -270,6 +270,12 @@ access_log /var/log/nginx/access.log ipo;
  
 `$limit_req_status` (nginx 1.17.6 and later) records what the limiter did:
 `PASSED`, `DELAYED`, `REJECTED`, or the `_DRY_RUN` variants.
+
+An example of a real log line - this was using JSON log format, but hey:
+
+```json
+{ "source": "nginx", "metadata.service": "nginx-tls", "metadata.name": "Incoming", "time": 1796325388.136, "resp_body_size": 12420, "host": "example.org", "address": "66.249.67.32", "request_length": 489, "event.method": "GET", "event.uri": "/tiles/data/v4/14/8213/5395.pbf", "event.status": 200, "resp_time": 0.010, "ua": "10.50.0.1:8080", "us": "200", "ut": "0.010", "ul": "12420", "cs": "", "referrer": "https://example.org/index.html", "country_iso": "US", "continent": "NA", "geo_class": "none", "rl_status": "", "asn": "15169", "asn_org": "Google LLC", "ipcat": "search-crawler", "ipowner": "google", "ipsvc": "googlebot", "ipsrc": "google-googlebot", "user_agent": "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.88 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)", "cf_worker": "" }
+```
  
 ## 10. Roll it out safely
  

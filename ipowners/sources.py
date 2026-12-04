@@ -45,6 +45,25 @@ def feeds() -> list[Source]:
                p.google_style, "search-crawler", "apple", PUBLISHED_FOR_ALLOWLISTING,
                service="applebot", **CRITICAL),
 
+        # --- social network crawlers ------------------------------------------
+        # Meta no longer documents its crawler addresses (its page just says to
+        # email webmasters@meta.com), so this uses the route objects registered
+        # for Meta's network, AS32934. It covers all of Meta's address space;
+        # in practice the only traffic it sends to websites is its crawlers
+        # (facebookexternalhit link previews, meta-externalagent AI training,
+        # meta-externalfetcher, meta-webindexer, meta-externalads).
+        Source("meta-as32934", "Meta network (AS32934 route objects in RADb)",
+               ["whois:whois.radb.net/-i origin AS32934"],
+               p.irr_routes(32934, maintainers=[
+                   "MAINT-AS32934", "facebook-neteng", "fb-neteng", "meta-mnt", "facebook-ene",
+               ]), "social-crawler", "meta",
+               "Internet Routing Registry route objects, via RADb whois; no licence stated",
+               trust="official", service="meta-crawlers", min_entries=20,
+               homepage="https://developers.facebook.com/docs/sharing/webmasters/web-crawlers",
+               notes="Route objects are registry data, not a crawler list: set maintainers= in "
+                     "irr_routes() to only trust objects Meta maintains itself.",
+               verified=True, **OPTIONAL),
+
         # --- AI crawlers and AI user fetchers --------------------------------
         Source("openai-gptbot", "OpenAI: GPTBot", ["https://openai.com/gptbot.json"],
                p.google_style, "ai-crawler", "openai", PUBLISHED_FOR_ALLOWLISTING,
@@ -55,15 +74,22 @@ def feeds() -> list[Source]:
         Source("openai-chatgpt-user", "OpenAI: ChatGPT-User", ["https://openai.com/chatgpt-user.json"],
                p.google_style, "ai-user-fetch", "openai", PUBLISHED_FOR_ALLOWLISTING,
                service="chatgpt-user", **CORE),
+        Source("anthropic-bots", "Anthropic: ClaudeBot, Claude-SearchBot, Claude-User",
+               ["https://claude.com/crawling/bots.json"],
+               p.json_any, "ai-crawler", "anthropic", PUBLISHED_FOR_ALLOWLISTING,
+               service="claude-bots",
+               homepage="https://support.claude.com/en/articles/8896518",
+               notes="One list for all three bots; tell them apart by user agent.",
+               verified=True, **OPTIONAL),
         Source("perplexity-bot", "Perplexity: PerplexityBot", ["https://www.perplexity.com/perplexitybot.json"],
                p.google_style, "ai-crawler", "perplexity", PUBLISHED_FOR_ALLOWLISTING,
-               service="perplexitybot", verified=False, **OPTIONAL),
+               service="perplexitybot", verified=True, **OPTIONAL),
         Source("perplexity-user", "Perplexity: Perplexity-User", ["https://www.perplexity.com/perplexity-user.json"],
                p.google_style, "ai-user-fetch", "perplexity", PUBLISHED_FOR_ALLOWLISTING,
-               service="perplexity-user", verified=False, **OPTIONAL),
+               service="perplexity-user", verified=True, **OPTIONAL),
         Source("commoncrawl-ccbot", "Common Crawl: CCBot", ["https://index.commoncrawl.org/ccbot.json"],
                p.google_style, "ai-crawler", "commoncrawl", PUBLISHED_FOR_ALLOWLISTING,
-               service="ccbot", verified=False, **OPTIONAL),
+               service="ccbot", verified=True, **OPTIONAL),
 
         # --- CDNs / proxies ---------------------------------------------------
         Source("cloudflare", "Cloudflare",
@@ -91,7 +117,7 @@ def feeds() -> list[Source]:
         Source("digitalocean", "DigitalOcean (geofeed)", ["https://www.digitalocean.com/geo/google.csv"],
                p.geofeed, "cloud", "digitalocean", PUBLISHED_GEOFEED, min_entries=100, **OPTIONAL),
         Source("linode", "Akamai Linode (geofeed)", ["https://geoip.linode.com/"],
-               p.geofeed, "cloud", "linode", PUBLISHED_GEOFEED, verified=False, **OPTIONAL),
+               p.geofeed, "cloud", "linode", PUBLISHED_GEOFEED, verified=True, **OPTIONAL),
 
         # --- CI -----------------------------------------------------------------
         Source("github-actions", "GitHub Actions hosted runners", ["https://api.github.com/meta"],
@@ -109,7 +135,7 @@ def feeds() -> list[Source]:
                homepage="https://docs.travis-ci.com/user/ip-addresses", **OPTIONAL),
         Source("appveyor", "AppVeyor", ["https://www.appveyor.com/ips.json"],
                p.json_any, "ci", "appveyor", PUBLISHED_FOR_ALLOWLISTING,
-               homepage="https://www.appveyor.com/docs/build-environment", verified=False, **OPTIONAL),
+               homepage="https://www.appveyor.com/docs/build-environment", verified=True, **OPTIONAL),
 
         # --- monitoring -----------------------------------------------------------
         Source("pingdom", "Pingdom probes",
@@ -126,11 +152,11 @@ def feeds() -> list[Source]:
         Source("statuscake", "StatusCake uptime locations",
                ["https://app.statuscake.com/Workfloor/Locations.php?format=json"],
                p.json_any, "monitoring", "statuscake", PUBLISHED_FOR_ALLOWLISTING, min_entries=20,
-               homepage="https://www.statuscake.com/kb/?p=37", verified=False, **OPTIONAL),
+               homepage="https://www.statuscake.com/kb/?p=37", verified=True, **OPTIONAL),
         Source("uptimerobot", "UptimeRobot",
                ["https://uptimerobot.com/inc/files/ips/IPv4andIPv6.txt"],
                p.plain_list, "monitoring", "uptimerobot", PUBLISHED_FOR_ALLOWLISTING, min_entries=10,
-               homepage="https://uptimerobot.com/help/locations/", verified=False, **OPTIONAL),
+               homepage="https://uptimerobot.com/help/locations/", verified=True, **OPTIONAL),
         Source("datadog", "Datadog (Synthetics and webhooks)", ["https://ip-ranges.datadoghq.com/"],
                p.datadog, "monitoring", "datadog", PUBLISHED_FOR_ALLOWLISTING,
                homepage="https://docs.datadoghq.com/api/latest/ip-ranges/", **OPTIONAL),

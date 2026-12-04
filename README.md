@@ -58,7 +58,7 @@ ones that lost (see [Priority](#priority)).
 | `malware-c2` | Botnet command-and-control server | abuse.ch Feodo Tracker |
 | `search-crawler` | Search engine crawlers and fetchers | Googlebot, Bingbot, Applebot |
 | `ai-user-fetch` | An AI fetching a page because a person asked | ChatGPT-User, Perplexity-User |
-| `ai-crawler` | AI training and AI search crawlers | GPTBot, OAI-SearchBot, PerplexityBot, CCBot |
+| `ai-crawler` | AI training and AI search crawlers | GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, CCBot |
 | `monitoring` | Uptime and synthetic checks | Pingdom, Better Stack, Datadog, Route 53 health checks |
 | `webhook` | SaaS and payment webhook senders | Stripe, GitHub, Atlassian, Svix |
 | `ci` | Hosted build runners | AWS CodeBuild, Travis, CircleCI, Bitrise, AppVeyor |

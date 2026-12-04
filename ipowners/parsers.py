@@ -94,6 +94,39 @@ def geofeed(bodies, source):
             yield out
 
 
+def irr_routes(asn, maintainers=None):
+    """route:/route6: objects from an IRR whois query (`-i origin ASn`).
+
+    Keeps only objects whose origin is the given AS. Anyone can register a
+    route object claiming any origin, so `maintainers` (mnt-by values) can
+    restrict it to objects the network maintains itself."""
+    want = f"AS{asn}".upper()
+    allowed = {m.upper() for m in maintainers} if maintainers else None
+
+    def parse(bodies, source):
+        found = 0
+        for block in re.split(r"\n\s*\n", _text(bodies[0])):
+            attrs = {}
+            for line in block.splitlines():
+                if ":" in line and not line.startswith((" ", "\t", "%", "#")):
+                    k, v = line.split(":", 1)
+                    attrs.setdefault(k.strip().lower(), []).append(v.strip())
+            prefix = (attrs.get("route") or attrs.get("route6") or [None])[0]
+            if not prefix:
+                continue
+            found += 1
+            if (attrs.get("origin") or [""])[0].upper() != want:
+                continue
+            if allowed and not allowed & {m.upper() for m in attrs.get("mnt-by", [])}:
+                continue
+            if not _is_net(prefix):
+                raise ValueError(f"not an IP/CIDR: {prefix[:80]!r}")
+            yield {"network": prefix}
+        if not found:
+            raise ValueError(f"no route objects in whois reply for {want}")
+    return parse
+
+
 # --- clouds ----------------------------------------------------------------
 
 AWS_SERVICES = {

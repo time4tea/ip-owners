@@ -24,3 +24,7 @@ ipowners = "ipowners.cli:main"
 
 [tool.setuptools]
 packages = ["ipowners"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]

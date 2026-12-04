@@ -47,6 +47,8 @@ def bodies():
         G + "user-triggered-fetchers.json": google_json(["74.125.210.0/27"]),
         "https://www.bing.com/toolbox/bingbot.json": google_json([f"157.55.39.{i}/32" for i in range(0, 10)]),
         "https://search.developer.apple.com/applebot.json": google_json(["17.241.75.0/24"]),
+        "https://claude.com/crawling/bots.json": json.dumps(
+            {"prefixes": [{"ipv4Prefix": "216.73.216.0/22"}, {"ipv4Prefix": "34.162.46.92"}]}).encode(),
         "https://openai.com/gptbot.json": google_json(["20.171.206.0/24"]),
         "https://openai.com/searchbot.json": google_json(["20.42.10.176/28"]),
         "https://openai.com/chatgpt-user.json": google_json(["23.98.142.176/28"]),
@@ -66,6 +68,7 @@ def bodies():
                  for i in range(0, 256) for s in ("AMAZON", "EC2")]
                 + [{"ip_prefix": f"13.{i}.0.0/16", "region": "us-east-1", "service": "AMAZON"} for i in range(0, 256)]
                 + [{"ip_prefix": f"15.{i}.0.0/16", "region": "us-east-1", "service": "AMAZON"} for i in range(0, 256)]
+                + [{"ip_prefix": "216.73.208.0/20", "region": "us-east-2", "service": "AMAZON"}]
                 + [{"ip_prefix": "3.5.0.0/24", "region": "eu-west-2", "service": "CODEBUILD"},
                    {"ip_prefix": "54.243.31.192/26", "region": "GLOBAL", "service": "ROUTE53_HEALTHCHECKS"},
                    {"ip_prefix": "13.32.0.0/15", "region": "GLOBAL", "service": "CLOUDFRONT"}],
@@ -130,6 +133,18 @@ def bodies():
             {"ip_address": "66.249.65.5", "port": 443, "malware": "Emotet", "country": "US"},
         ]).encode(),
         "https://codeload.github.com/OpenFilters/internet-scanners/tar.gz/refs/heads/main": openfilters_tar(),
+        "whois:whois.radb.net/-i origin AS32934": ("\n\n".join(
+            [f"route:          {p}\ndescr:          Facebook, Inc.\norigin:         AS32934\n"
+             f"mnt-by:         MAINT-AS32934\nsource:         RADB"
+             for p in ["31.13.24.0/21", "31.13.64.0/18", "66.220.144.0/20", "69.63.176.0/20",
+                       "69.171.224.0/19", "157.240.0.0/17", "173.252.64.0/18", "179.60.192.0/22",
+                       "185.60.216.0/22", "204.15.20.0/22", "57.144.0.0/14", "129.134.0.0/17",
+                       "147.75.208.0/20", "102.132.96.0/20", "163.70.128.0/17", "185.89.216.0/22",
+                       "31.13.96.0/19", "66.111.48.0/22", "69.171.250.0/24", "157.240.192.0/18"]]
+            + ["route6:         2a03:2880::/32\norigin:         AS32934\nmnt-by:         MAINT-AS32934\nsource: RADB",
+               # someone else's object listing a different origin: ignored
+               "route:          8.8.8.0/24\norigin:         AS15169\nsource:         RADB",
+               "% end of reply"])).encode(),
     }
 
 

@@ -58,7 +58,7 @@ Addresses that aren't in the database get `category` and `owner` of `none`.
 Most of your real visitors will be `none`. Don't write `default=""`: the
 module takes that literally and sets the variable to two quote characters.
  
-The categories are listed in the [README](../README.md#categories).
+The categories are listed in the [README](README.md#categories).
  
 Don't forget that you can combine this with the MaxMind mmdb files of country, and ASN
 so that you can find out ASN, country, as well as the ip owner / designation.

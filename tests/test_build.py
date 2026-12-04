@@ -167,3 +167,25 @@ def test_shrink_is_a_failure(tmp_path):
 def test_static_files_valid():
     ids = [s.id for s in all_sources()]
     assert len(ids) == len(set(ids)), "duplicate source ids"
+
+
+def test_meta_from_irr_route_objects(built):
+    db = built[2]
+    rec = look(db, "69.171.250.10")
+    assert rec["category"] == "social-crawler" and rec["owner"] == "meta"
+    assert rec["source"]["id"] == "meta-as32934"
+    assert look(db, "2a03:2880:f000::1")["owner"] == "meta"
+    assert db.get("8.8.8.8") is None  # other origins in the reply are ignored
+
+
+def test_irr_maintainer_filter():
+    from ipowners.parsers import irr_routes
+    body = (b"route: 1.0.0.0/24\norigin: AS1\nmnt-by: MAINT-GOOD\n\n"
+            b"route: 2.0.0.0/24\norigin: AS1\nmnt-by: SOMEONE-ELSE\n")
+    got = [r["network"] for r in irr_routes(1, maintainers=["maint-good"])([body], None)]
+    assert got == ["1.0.0.0/24"]
+
+
+def test_anthropic_beats_aws(built):
+    rec = look(built[2], "216.73.217.131")
+    assert rec["category"] == "ai-crawler" and rec["owner"] == "anthropic"

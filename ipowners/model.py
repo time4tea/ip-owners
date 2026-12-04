@@ -12,6 +12,7 @@ CATEGORIES = [
     "bogon",
     "malware-c2",
     "search-crawler",
+    "social-crawler",
     "ai-user-fetch",
     "ai-crawler",
     "monitoring",
@@ -33,6 +34,7 @@ CATEGORY_INDEX = {c: i for i, c in enumerate(CATEGORIES)}
 # malware or Tor /32 inside a cloud range still shows as malware or Tor.
 PROTECTED = {
     "search-crawler",
+    "social-crawler",
     "ai-user-fetch",
     "ai-crawler",
     "monitoring",

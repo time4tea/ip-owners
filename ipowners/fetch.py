@@ -51,7 +51,20 @@ class Result:
 
 
 def http_get(url: str, timeout: int = 60) -> bytes:
-    """GET a URL, or resolve a `dns:hostname` pseudo-URL to its addresses."""
+    """GET a URL. Two pseudo-URLs are also supported:
+    `dns:hostname` resolves to the host's addresses, one per line;
+    `whois:server/query` sends `query` to a whois server on port 43."""
+    if url.startswith("whois:"):
+        server, query = url[6:].split("/", 1)
+        with socket.create_connection((server, 43), timeout=timeout) as sock:
+            sock.sendall(query.encode() + b"\r\n")
+            chunks = []
+            while True:
+                data = sock.recv(65536)
+                if not data:
+                    break
+                chunks.append(data)
+        return b"".join(chunks)
     if url.startswith("dns:"):
         host = url[4:]
         try:
